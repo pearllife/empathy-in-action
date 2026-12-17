@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empathy in Action | Training Needs Analysis</title>
+<style>
+:root{--navy:#1d3048;--teal:#267e86;--ink:#293744;--muted:#66727d;--line:#d8e0e4;--pale:#f3f7f8}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{background:var(--navy);color:white;padding:20px max(20px,calc((100vw - 1000px)/2))}header b{color:#b8dfe0;letter-spacing:1.4px;font-size:12px}
+main{max-width:1000px;margin:28px auto;padding:0 16px 60px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:24px;margin:16px 0;box-shadow:0 6px 20px #1d30480c}
+.eyebrow{font-size:12px;letter-spacing:1.2px;color:var(--teal);font-weight:bold;text-transform:uppercase}h1{font-size:36px;line-height:1.15;color:var(--navy);margin:8px 0}h2{font-size:23px;color:var(--navy);margin:4px 0 10px}h3{font-size:16px;color:var(--navy);margin:20px 0 8px}.muted,.hint{color:var(--muted)}.hint{font-size:12px}
+button{border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer}.primary{background:var(--teal);color:white}.secondary{background:#eaf0f2;color:var(--navy)}button:disabled{opacity:.4;cursor:not-allowed}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.role{border:1px solid var(--line);border-radius:10px;padding:17px;background:white;text-align:left;color:var(--ink)}.role strong{display:block;color:var(--navy);font-size:17px}.role.selected{border:2px solid var(--teal);background:#f0f8f8}
+label{display:block;font-weight:bold;color:var(--navy);font-size:14px;margin:10px 0 5px}input[type=text],input[type=number],textarea,select{width:100%;border:1px solid #cbd5da;border-radius:7px;padding:10px;font:inherit;background:white;color:var(--ink)}textarea{min-height:90px;resize:vertical}.field{margin:14px 0}
+.notice{background:#fff8e9;border-left:4px solid #bd913e;padding:12px 14px;border-radius:6px;margin:15px 0;font-size:13px}.scale{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:13px}.scale th{background:var(--navy);color:white;text-align:left}.scale td,.scale th{padding:9px;border:1px solid var(--line);vertical-align:top}.scale tr:nth-child(even) td{background:#f4f7f8}
+.scaleIntro{background:#eef6f6;border-left:4px solid var(--teal);padding:13px;border-radius:6px;margin:15px 0}
+.comp{border:1px solid var(--line);border-radius:9px;padding:14px;margin:11px 0}.comp small{color:var(--teal);font-weight:bold}.comp p{font-weight:bold;color:var(--navy);margin:5px 0 12px}.ratings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ratings label{font-size:12px;color:var(--muted)}
+.question{border-bottom:1px solid #e8edef;padding:13px 0}.question p{font-weight:bold;color:var(--navy);margin:0 0 8px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}
+.progress{height:7px;background:#e3e9ec;border-radius:8px;margin:12px 0 18px;overflow:hidden}.progress div{height:100%;background:var(--teal);width:0}.stepnav{display:flex;gap:6px;flex-wrap:wrap}.pill{background:#eaf0f2;color:#61717c;padding:6px 10px;border-radius:20px;font-size:11px}.pill.active{background:#dceff0;color:#17656d}
+.review{background:#f4f7f8;border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;font-size:13px}.success{background:#edf7f1;border-left:4px solid #4f896f;padding:13px;border-radius:7px;margin-top:14px}
+footer{text-align:center;color:#77838b;font-size:12px;padding:22px}
+@media(max-width:650px){.role-grid,.ratings{grid-template-columns:1fr}.card{padding:17px}h1{font-size:29px}.scale{font-size:11px}.scale td,.scale th{padding:6px}}
+</style></head>
+<body>
+<header><b>PEARL ACADEMY</b><div>EMPATHY IN ACTION · TRAINING NEEDS ANALYSIS</div></header>
+<main>
+<section class="card" id="welcome">
+<div class="eyebrow">Stage 3 · Institutional responsibility and student experience</div>
+<h1>Empathy in Action</h1><p class="muted">Training Needs Analysis · Leadership and Administration</p>
+<p>This questionnaire identifies role-specific competency gaps, recurring challenges and development priorities. Responses will help shape practical, behaviour-focused training and highlight institutional processes that may need attention.</p>
+<div class="notice"><b>Before you begin:</b> There are no right or wrong answers. Respond based on your current role and recent professional experiences. This is a needs-assessment exercise, not an individual performance appraisal.</div>
+<h3>Select the questionnaire that matches your role</h3>
+<div class="role-grid">
+<button class="role" id="leadBtn" onclick="choose('Leadership')"><strong>Questionnaire A · Leadership</strong><span>Institutional responsibility and culture</span></button>
+<button class="role" id="adminBtn" onclick="choose('Administration')"><strong>Questionnaire B · Administration</strong><span>Service orientation and ownership</span></button>
+</div><p class="hint">Complete only one role-specific questionnaire. All participants answer the common questions at the end.</p>
+<button class="primary" id="start" disabled onclick="start()">Begin questionnaire</button>
+</section>
+
+<section id="survey" class="hidden">
+<div class="card" style="padding:15px 20px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#66727d"><span id="stepLabel">Step 1 of 6</span><span id="pct">0%</span></div><div class="progress"><div id="bar"></div></div><div class="stepnav" id="nav"></div></div>
+<section class="card step" data-step="0"><div class="eyebrow" id="roleName"></div><h2 id="purposeTitle"></h2><p id="purpose" class="muted"></p><h3>Part 1 · Participant profile</h3>
+<div class="field"><label for="designation">1. Current role/designation *</label><input id="designation" type="text" placeholder="Enter your role or designation"></div>
+<div class="field"><label id="experienceLabel" for="years">2. Years of relevant experience *</label><input id="years" type="number" min="0" max="60" placeholder="e.g. 8"></div>
+<div class="field hidden" id="deptWrap"><label for="dept">Department</label><input id="dept" type="text" placeholder="Enter your department"></div>
+<div class="actions"><button class="primary" onclick="next()">Continue to rating guide</button></div></section>
+
+<section class="card step hidden" data-step="1"><div class="eyebrow">Part 2 · Competency assessment</div><h2>Understanding the rating scales</h2>
+<p>For every competency, provide <b>two separate ratings</b>: how important the competency is to your role and how confident you currently feel demonstrating it. These measure different things. A competency may be essential to your role even if you do not yet feel confident in it.</p>
+<div class="scaleIntro"><b>How to respond</b><br>Rate your present level honestly. Consider how often the situation arises, how much it affects the student experience or institutional functioning, and how independently and consistently you can respond. Do not rate confidence based on how confident you hope to become after training.</div>
+<h3>A. Importance — How relevant and consequential is this competency in your role?</h3>
+<table class="scale"><tr><th>Score</th><th>Meaning</th></tr>
+<tr><td><b>1 · Not important</b></td><td>This competency is not a meaningful part of my current role, or it is rarely relevant to the responsibilities I hold.</td></tr>
+<tr><td><b>2 · Slightly important</b></td><td>This competency has limited relevance to my role. I may encounter it occasionally, but it has little influence on my day-to-day work or decisions.</td></tr>
+<tr><td><b>3 · Moderately important</b></td><td>This competency is relevant in some situations and contributes to effective performance, although it is not central to most of my responsibilities.</td></tr>
+<tr><td><b>4 · Very important</b></td><td>This competency is regularly required and has a clear effect on the quality of my decisions, interactions or outcomes.</td></tr>
+<tr><td><b>5 · Extremely important</b></td><td>This competency is essential to my role. Weakness in this area could significantly affect students, colleagues, institutional processes or the quality of the student experience.</td></tr></table>
+<h3>B. Current confidence — How capable do I currently feel of demonstrating this competency effectively?</h3>
+<table class="scale"><tr><th>Score</th><th>Meaning</th></tr>
+<tr><td><b>1 · Not confident</b></td><td>I do not yet feel able to demonstrate this competency. I would need substantial guidance, instruction or support.</td></tr>
+<tr><td><b>2 · Slightly confident</b></td><td>I have limited understanding or experience. I may be able to manage simple situations, but I would need help with more complex or sensitive ones.</td></tr>
+<tr><td><b>3 · Moderately confident</b></td><td>I can demonstrate this competency in familiar or straightforward situations, but I am not always consistent or sure how to respond when circumstances become difficult.</td></tr>
+<tr><td><b>4 · Confident</b></td><td>I can usually demonstrate this competency independently and effectively in most situations. I may still need support in unusual or particularly complex cases.</td></tr>
+<tr><td><b>5 · Highly confident</b></td><td>I can demonstrate this competency consistently, including in complex situations, and can explain or share effective approaches with colleagues.</td></tr></table>
+<div class="notice"><b>How results will be used:</b> High importance combined with lower confidence may indicate a priority area for training. High importance and high confidence may indicate an existing strength to reinforce or share. Ratings will be considered alongside your examples and barriers. Ratings alone will not determine training decisions.</div>
+<div class="actions"><button class="secondary" onclick="prev()">Back</button><button class="primary" onclick="next()">Continue to competency ratings</button></div></section>
+
+<section class="card step hidden" data-step="2"><div class="eyebrow">Part 2 · Competency assessment</div><h2>Rate your current competencies</h2><p class="muted">Select one score for importance and one for current confidence for each statement. You may select “Not applicable” if a statement does not apply to your role.</p><div id="competencies"></div><div class="actions"><button class="secondary" onclick="prev()">Back</button><button class="primary" onclick="next()">Continue to experience and challenges</button></div></section>
+
+<section class="card step hidden" data-step="3"><div class="eyebrow">Part 3 · Experience and challenges</div><h2>Reflect on your recent experience</h2><p class="muted">Please do not include identifiable or confidential student information. Focus on the situation, challenge and processes involved.</p><div id="experiences"></div><div class="actions"><button class="secondary" onclick="prev()">Back</button><button class="primary" onclick="next()">Continue to training expectations</button></div></section>
+
+<section class="card step hidden" data-step="4"><div class="eyebrow">Part 4 · Training expectations</div><h2>Identify your development priorities</h2><p class="muted">Your answers will help shape training content, case studies, exercises and practical tools.</p><div id="training"></div><div class="actions"><button class="secondary" onclick="prev()">Back</button><button class="primary" onclick="next()">Continue to common questions</button></div></section>
+
+<section class="card step hidden" data-step="5"><div class="eyebrow">Common questions · All participants</div><h2>Institution-wide perspective</h2><div id="common"></div>
+<div class="field"><label>Which learning approaches would help you learn and apply the concepts most effectively?</label><div id="methods"></div></div>
+<div class="field"><label for="additional">Any additional comments or training needs?</label><textarea id="additional" placeholder="Optional"></textarea></div>
+<div class="actions"><button class="secondary" onclick="prev()">Back</button><button class="primary" onclick="review()">Review responses</button></div></section>
+
+<section class="card hidden" id="review"><div class="eyebrow">Final step</div><h2>Review and download your responses</h2><p>Please review the summary. You can return to edit any answer.</p><div id="summary"></div>
+<div class="notice"><b>Privacy and storage:</b> This webpage does not send responses to Pearl Academy or any server. Responses remain in this browser session until exported. Download the response file and share it with the designated programme coordinator through an approved channel.</div>
+<label style="font-weight:400"><input type="checkbox" id="confirm" style="width:auto"> I have reviewed my responses and confirm that they reflect my current role and experience.</label>
+<div class="actions"><button class="secondary" onclick="editCommon()">Edit responses</button><button class="primary" id="download" disabled onclick="exportData()">Download my responses</button></div>
+<div id="success" class="success hidden"><b>Your response file has been prepared.</b><br>Save it and submit it to the designated programme coordinator using the institution's approved process.</div></section>
+</section></main><footer>PEARL ACADEMY · EMPATHY IN ACTION · TRAINING NEEDS ANALYSIS</footer>
+
+<script>
+const D={
+Leadership:{title:"Institutional responsibility and culture",purpose:"To understand how institutional leaders shape the student experience through leadership decisions, institutional culture, policy implementation, psychological safety and accountability.",expLabel:"Years in a leadership or institutional decision-making role",c:[
+"I actively consider the student perspective when making institutional or academic decisions.",
+"I create opportunities for students to express concerns and ensure their voices are considered.",
+"I can balance institutional policies with individual student circumstances while maintaining procedural fairness.",
+"I can respond to concerns raised by students or staff without creating an environment of fear or retaliation.",
+"I can recognise situations where psychological safety, inclusion or student trust may be compromised.",
+"I am confident in handling difficult conversations involving student dissatisfaction, parent complaints or interpersonal conflict.",
+"I can manage reputational or institutional pressure while ensuring that decisions remain fair and student-centred.",
+"I ensure clear accountability and ownership when student concerns involve multiple departments.",
+"I can identify gaps in institutional processes that negatively affect the student experience.",
+"I am confident in initiating institutional changes to address recurring student-facing challenges.",
+"I ensure that decisions and interventions are followed through within agreed timelines.",
+"I use student feedback, complaints and institutional observations to inform leadership decisions."
+],e:[
+["Recurring leadership challenges","What recurring situations involving student concerns, parent dissatisfaction, interdepartmental coordination, policy implementation or conflict management do you find most challenging to address?"],
+["Balancing competing considerations","Describe a recent situation in which you had to balance institutional policy, individual circumstances and procedural fairness. What made it challenging?"],
+["Institutional barriers","What organisational practices, processes or cultural factors make it difficult to foster student trust, psychological safety, accountability or collaboration?"]
+],t:[
+["Leadership development priorities","Which aspects of your leadership role would you most like to strengthen? Please identify your top three priorities.",true],
+["Decision-making and practical support","What frameworks, tools or practical strategies would help you make more effective decisions and manage complex leadership situations?"],
+["Expected outcomes","Following this programme, what two or three changes in your leadership approach or institutional practices would you like to implement?"]
+]},
+Administration:{title:"Service orientation and ownership",purpose:"To understand how administrative personnel manage student-facing interactions, communicate expectations, resolve concerns, take ownership and maintain professional boundaries.",expLabel:"Years in your current role / student-facing experience",c:[
+"I understand the diverse needs, expectations and challenges of the students I interact with.",
+"I can recognise when a student needs information, guidance, reassurance or referral to another department.",
+"I communicate clearly, respectfully and professionally with students, parents and colleagues.",
+"I can manage my emotions and maintain a professional tone when dealing with frustrated or dissatisfied individuals.",
+"I can manage difficult interactions involving complaints, anxiety, frustration or disagreement.",
+"I listen actively and seek to understand the concern before responding or offering a solution.",
+"I can identify the underlying problem and explain available solutions within institutional policies.",
+"I can handle situations where an immediate solution is not possible without creating further dissatisfaction.",
+"I take responsibility for ensuring that student concerns reach the appropriate person or department.",
+"I communicate the next steps and expected timelines when referring a student to another department.",
+"I understand the importance of confidentiality, professional boundaries and appropriate information sharing.",
+"I know when and how to escalate a student concern that is beyond my role or authority."
+],e:[
+["Difficult student-facing interactions","Which interactions with students or parents are most challenging for you, and what makes them difficult?"],
+["Problem-solving and handoffs","Describe a situation where a student concern could not be resolved immediately or required coordination with another department. How was it handled?"],
+["Service barriers","What procedures, systems, communication gaps or limits on your authority make it difficult to provide timely and effective support to students?"]
+],t:[
+["Skill development priorities","Which three skills or areas would most improve your confidence and effectiveness in student-facing interactions?",true],
+["Practical tools and support","What tools, guidance or practical strategies would help you manage complaints, communicate clearly, solve problems and take ownership?"],
+["Expected outcomes","What would you like to do differently after the training, and what would help you apply the learning in your day-to-day work?"]
+]}};
+const common=[
+["Student experience","What do you believe is the biggest challenge in creating a positive student experience at Pearl Academy?"],
+["Empathy in practice","What does demonstrating empathy in your professional role mean to you, and what makes it difficult in practice?"],
+["Cross-functional collaboration","What one change in coordination or communication between departments would most improve the student experience?"]
+];
+const methods=["Case-based discussions","Role plays and simulations","Experiential activities","Group discussions and peer learning","Expert-led sessions","Practical tools, templates and frameworks","Reflection and self-assessment"];
+let role=null,step=0;
+function choose(r){role=r;document.getElementById("leadBtn").classList.toggle("selected",r==="Leadership");document.getElementById("adminBtn").classList.toggle("selected",r==="Administration");document.getElementById("start").disabled=false}
+function start(){if(!role)return;document.getElementById("welcome").classList.add("hidden");document.getElementById("survey").classList.remove("hidden");let d=D[role];document.getElementById("roleName").textContent="Questionnaire "+(role==="Leadership"?"A":"B")+" · "+role;document.getElementById("purposeTitle").textContent=d.title;document.getElementById("purpose").textContent=d.purpose;document.getElementById("experienceLabel").textContent="2. "+d.expLabel+" *";document.getElementById("deptWrap").classList.toggle("hidden",role!=="Administration");buildCompetencies();buildQuestions("experiences",d.e,"e");buildQuestions("training",d.t,"t");buildQuestions("common",common,"q");document.getElementById("methods").innerHTML=methods.map((m,i)=>`<label style="font-weight:400"><input type="checkbox" id="m${i}" style="width:auto"> ${m}</label>`).join("");showStep()}
+function buildCompetencies(){document.getElementById("competencies").innerHTML=D[role].c.map((s,i)=>`<div class="comp"><small>COMPETENCY ${i+1} OF 12</small><p>${s}</p><div class="ratings"><div><label for="i${i}">Importance</label><select id="i${i}"><option value="">Select score</option>${[1,2,3,4,5].map(n=>`<option value="${n}">${n} · ${["","Not important","Slightly important","Moderately important","Very important","Extremely important"][n]}</option>`).join("")}<option value="NA">Not applicable</option></select></div><div><label for="c${i}">Current confidence</label><select id="c${i}"><option value="">Select score</option>${[1,2,3,4,5].map(n=>`<option value="${n}">${n} · ${["","Not confident","Slightly confident","Moderately confident","Confident","Highly confident"][n]}</option>`).join("")}<option value="NA">Not applicable</option></select></div></div></div>`).join("")}
+function buildQuestions(id,arr,prefix){document.getElementById(id).innerHTML=arr.map((q,i)=>`<div class="question"><p>${i+1}. ${q[0]}</p><div>${q[1]}</div>${q[2]?`<div class="field"><input id="${prefix}${i}a" type="text" placeholder="Priority 1"><input id="${prefix}${i}b" type="text" placeholder="Priority 2"><input id="${prefix}${i}c" type="text" placeholder="Priority 3"></div>`:`<textarea id="${prefix}${i}" placeholder="Write your response here..."></textarea>`}</div>`).join("")}
+function showStep(){document.querySelectorAll(".step").forEach(x=>x.classList.toggle("hidden",+x.dataset.step!==step));document.getElementById("review").classList.add("hidden");let names=["Profile","Rating guide","Competencies","Experience","Training needs","Common questions"];document.getElementById("nav").innerHTML=names.map((n,i)=>`<span class="pill ${i===step?"active":""}">${i+1}. ${n}</span>`).join("");document.getElementById("stepLabel").textContent=`Step ${step+1} of 6`;document.getElementById("pct").textContent=Math.round(step/6*100)+"%";document.getElementById("bar").style.width=(step/6*100)+"%";window.scrollTo(0,0)}
+function prev(){if(step){step--;showStep()}}
+function next(){if(step===0&&(!v("designation")||!v("years"))){alert("Please complete your role/designation and years of experience.");return}if(step===2){for(let i=0;i<12;i++)if(!v("i"+i)||!v("c"+i)){alert("Please rate both importance and confidence for every competency, or select Not applicable.");return}}if(step<5){step++;showStep()}}
+function v(id){return document.getElementById(id)?.value?.trim()||""}
+function esc(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
+function collect(){let d=D[role];return{programme:"Empathy in Action – Training Needs Analysis",participant_group:role,submitted_at:new Date().toISOString(),profile:{role_designation:v("designation"),years_experience:v("years"),department:v("dept")},competency_assessment:d.c.map((x,i)=>({competency:x,importance:v("i"+i),current_confidence:v("c"+i)})),experience_and_challenges:d.e.map((x,i)=>({topic:x[0],question:x[1],response:v("e"+i)})),training_expectations:d.t.map((x,i)=>({topic:x[0],question:x[1],response:x[2]?[v("t"+i+"a"),v("t"+i+"b"),v("t"+i+"c")].filter(Boolean):v("t"+i)})),common_questions:common.map((x,i)=>({topic:x[0],question:x[1],response:v("q"+i)})),learning_methods:methods.filter((x,i)=>document.getElementById("m"+i).checked),additional_comments:v("additional")}}
+function review(){let x=collect();document.querySelectorAll(".step").forEach(s=>s.classList.add("hidden"));document.getElementById("review").classList.remove("hidden");document.getElementById("summary").innerHTML=`<div class="review"><b>Group:</b> ${x.participant_group}<br><b>Role:</b> ${esc(x.profile.role_designation)}<br><b>Experience:</b> ${esc(x.profile.years_experience)} years<br><b>Competency ratings:</b> 12 of 12 completed<br><b>Open-ended responses:</b> ${x.experience_and_challenges.filter(a=>a.response).length+x.training_expectations.filter(a=>Array.isArray(a.response)?a.response.length>0:!!a.response).length+x.common_questions.filter(a=>a.response).length} completed</div><div class="review"><b>Training priorities and expected outcomes</b><br>${x.training_expectations.map(a=>"• "+esc(a.topic)+": "+esc(Array.isArray(a.response)?a.response.join("; "):a.response||"No response")).join("<br>")}</div><p class="hint">Open-ended questions are optional but recommended. You can return to edit any response before downloading.</p>`;document.getElementById("stepLabel").textContent="Review";document.getElementById("pct").textContent="Ready to export";document.getElementById("bar").style.width="100%";window.scrollTo(0,0)}
+function editCommon(){step=5;showStep()}
+document.getElementById("confirm").addEventListener("change",e=>document.getElementById("download").disabled=!e.target.checked);
+function exportData(){if(!document.getElementById("confirm").checked)return;let blob=new Blob([JSON.stringify(collect(),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`Empathy_in_Action_TNA_${role.toLowerCase()}_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);document.getElementById("success").classList.remove("hidden")}
+</script></body></html>
